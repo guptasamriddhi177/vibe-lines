@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0b" />
+    <meta name="description" content="Vibe Lines — an audio-reactive visual listening room." />
+    <title>Vibe Lines — Audio Visualizer</title>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Vibe Lines home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>vibe lines</span>
+      </a>
+      <div class="top-meta">
+        <span class="live-dot"></span>
+        <span id="statusText">ready to listen</span>
+        <span class="meta-divider"></span>
+        <span class="mono">VL—001</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-grid" aria-label="Audio visualizer">
+        <div class="visual-panel">
+          <div class="visual-head">
+            <span class="eyebrow">signal / now playing</span>
+            <span class="visual-mode mono" id="modeLabel">orbit field</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="visualizer" aria-label="Animated audio visualizer"></canvas>
+            <div class="canvas-center" aria-hidden="true">
+              <div class="center-ring"></div>
+              <span class="center-kicker">live signal</span>
+              <span class="center-title" id="centerTitle">first light</span>
+            </div>
+            <span class="corner-label corner-tl mono">01 / 05</span>
+            <span class="corner-label corner-br mono">0:00 / 3:42</span>
+          </div>
+          <div class="visual-foot">
+            <span class="mono" id="frequencyLabel">freq 001—240 hz</span>
+            <span class="equalizer-mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="mono" id="energyLabel">energy / 62%</span>
+          </div>
+        </div>
+
+        <aside class="player-panel" aria-label="Player controls">
+          <div class="section-kicker"><span>01</span><span>listening room</span></div>
+          <div class="now-playing-copy">
+            <span class="eyebrow">selected frequency</span>
+            <h1 id="trackTitle">first light</h1>
+            <p id="trackArtist">by prism motel</p>
+          </div>
+          <div class="track-note" id="trackNote">warm synths for a room slowly waking up.</div>
+
+          <div class="transport">
+            <div class="time-row mono"><span id="currentTime">0:00</span><span id="duration">3:42</span></div>
+            <input id="seekBar" class="seek-bar" type="range" min="0" max="100" value="0" aria-label="Seek through track" />
+            <div class="transport-actions">
+              <button class="icon-button" id="prevButton" aria-label="Previous track">↶</button>
+              <button class="play-button" id="playButton" aria-label="Play selected track"><span class="play-icon">▶</span><span class="pause-icon">Ⅱ</span></button>
+              <button class="icon-button" id="nextButton" aria-label="Next track">↷</button>
+            </div>
+          </div>
+
+          <div class="volume-row">
+            <span class="mono">volume</span>
+            <input id="volumeBar" class="volume-bar" type="range" min="0" max="1" step="0.01" value="0.78" aria-label="Volume" />
+            <span class="mono" id="volumeLabel">78</span>
+          </div>
+          <div class="deck-rule"></div>
+          <div class="deck-footer"><span class="mono">visual mode</span><span id="deckMode">ORBIT / SOFT</span></div>
+        </aside>
+      </section>
+
+      <section class="library-section" aria-labelledby="libraryTitle">
+        <div class="library-heading">
+          <div>
+            <span class="eyebrow">custom-made mp3s</span>
+            <h2 id="libraryTitle">different song.<br /><em>different weather.</em></h2>
+          </div>
+          <p class="library-count mono">05 original cuts<br />made for this room</p>
+        </div>
+        <div class="track-list" id="trackList"></div>
+      </section>
+
+      <section class="callout-section">
+        <div class="callout-index mono">/ 02</div>
+        <div class="callout-copy">
+          <span class="eyebrow">a little nudge</span>
+          <h2>Couldn't find a tune?<br /><span>turn this awesome playlist up :)</span></h2>
+        </div>
+        <button class="shuffle-button" id="shuffleButton"><span>shuffle the room</span><span class="shuffle-arrow">↗</span></button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Samriddhi Gupta <span class="footer-pipe">|</span> Advent 2026 <span class="footer-pipe">|</span> Hackclub <span class="footer-pipe">|</span> <a href="https://labs.fluuu.id/lines/" target="_blank" rel="noreferrer">References</a></div>
+      <div class="mono footer-right">made of sound &amp; tiny algorithms</div>
+    </footer>
+
+    <audio id="audio" preload="auto"></audio>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
